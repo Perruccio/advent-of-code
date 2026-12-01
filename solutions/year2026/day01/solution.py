@@ -9,13 +9,13 @@ def get_input(file):
 @aoc.pretty_solution(1)
 def part1(df):
     freq = df["id"].value_counts()
-    return np.prod(freq.nlargest(3).index)
+    return np.prod(freq.head(3).index)
 
 
 @aoc.pretty_solution(2)
 def part2(df):
     freq = df["id"].value_counts()
-    return np.prod(freq.nsmallest(3).index)
+    return np.prod(freq.tail(3).index)
 
 def main():
     data = get_input("input.txt")
