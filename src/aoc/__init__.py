@@ -1,6 +1,6 @@
-from .io import pretty_solution, read_input
+from .io import pretty_solution, read_input, read_df
 
-__all__ = ["pretty_solution", "read_input"]
+__all__ = ["pretty_solution", "read_input", "read_df"]
 
 import aoc
 import aoc.parse

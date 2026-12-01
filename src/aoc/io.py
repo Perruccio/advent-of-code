@@ -1,4 +1,5 @@
 from pathlib import Path, PurePath
+import pandas as pd
 import time
 
 
@@ -8,8 +9,18 @@ def open_input(year, day, file_name):
 
 def read_input(year, day, file_name):
     """Returns the content of the input file as a string"""
-    with open(Path.cwd() / PurePath(f"solutions/year{year}/day{day:02}/{file_name}")) as f:
+    with open(
+        Path.cwd() / PurePath(f"solutions/year{year}/day{day:02}/{file_name}")
+    ) as f:
         return f.read().rstrip("\n")
+
+
+def read_df(year, day, file_name, **kwargs):
+    """Returns the content of the input file as a Pandas DataFrame"""
+    file_path = str(
+        Path.cwd() / PurePath(f"solutions/year{year}/day{day:02}/{file_name}")
+    )
+    return pd.read_table(file_path, **kwargs)
 
 
 def pretty_solution(part):

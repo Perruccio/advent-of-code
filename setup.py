@@ -10,11 +10,11 @@ setup(
     license='',
     package_dir={"": "src"},
     packages=find_packages(where="src"),
-    install_requires=['numpy', 'pytest', 'sympy', 'networkx', 'scipy'],
+    install_requires=['numpy', 'pytest', 'sympy', 'networkx', 'scipy', 'pandas'],
 
     classifiers=[
-        'Programming Language :: Python :: 3.11'
+        'Programming Language :: Python :: 3.10'
     ],
-    python_requires=">=3.11",
+    python_requires=">=3.10",
 
 )
