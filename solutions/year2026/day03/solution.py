@@ -41,7 +41,7 @@ def part2(data):
             res += 1
     # NB the same square is counted 4 times,
     # once for each side
-    return res // 2
+    return res // 4
 
 
 def main():
