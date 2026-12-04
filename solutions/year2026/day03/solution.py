@@ -33,7 +33,7 @@ def part2(data):
     res = 0
     for p1, p2 in permutations(data, 2):
         side = p2 - p1
-        # p1 and p2 constitutes a side
+        # p1 and p2 constitute a side,
         # find the other vertices
         p3 = p2 + side * 1j
         p4 = p3 - side
