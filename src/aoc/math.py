@@ -5,6 +5,8 @@ from collections.abc import Iterable
 def mean(data):
     return sum(data) / len(data)
 
+def ceildiv(a, b):
+    return -(a // -b)
 
 def sign(x):
     match x:
