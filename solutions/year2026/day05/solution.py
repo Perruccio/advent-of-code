@@ -3,7 +3,7 @@ from aoc.all import *
 
 
 class Button(ABC):
-    registry: ClassVar[list[Button]] = []
+    registry: ClassVar[list[type[Button]]] = []
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
@@ -22,7 +22,7 @@ class Button(ABC):
         """Return an instance if `label` belongs to this button type, else None."""
 
     @abstractmethod
-    def press(screen: int): ...
+    def press(self, screen: int): ...
 
 
 @dataclass(frozen=True)
@@ -63,15 +63,15 @@ class Div(Button):
 
 @dataclass(frozen=True)
 class Replace(Button):
-    before: int
-    after: int
+    before: str
+    after: str
 
     @classmethod
     def from_label(cls, label: str) -> Self | None:
         return cls(label[0], label[-1]) if label[1:3] == "->" else None
 
     def press(self, screen):
-        return int(str(screen).replace(str(self.before), str(self.after)))
+        return int(str(screen).replace(self.before, self.after))
 
 
 @dataclass(frozen=True)
@@ -102,7 +102,7 @@ class Bksp(Button):
 
 @dataclass(frozen=True)
 class Microwave:
-    buttons: list[Button]
+    buttons: tuple[Button]
     max_digits: int | None = None
 
     @classmethod
@@ -117,20 +117,22 @@ class Microwave:
 
     def reachable(self, max_presses: int | None = None) -> set[int]:
         seen = {0}
-        q = {0}
+        frontier = {0}
         presses = 0
-        while q and (max_presses is None or presses < max_presses):
-            q = {
-                self.press(button, screen) for screen in q for button in self.buttons
+        while frontier and (max_presses is None or presses < max_presses):
+            frontier = {
+                self.press(button, screen)
+                for screen in frontier
+                for button in self.buttons
             } - seen
-            seen |= q
+            seen |= frontier
             presses += 1
         return seen
 
 
 def get_input(file):
-    raw = aoc.read_input(2026, 5, file)[1:-1]
-    return raw.split("] [")
+    raw = aoc.read_input(2026, 5, file)
+    return raw[1:-1].split("] [")
 
 
 @aoc.pretty_solution(1)
