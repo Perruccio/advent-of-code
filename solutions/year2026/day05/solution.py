@@ -3,6 +3,7 @@ from aoc.all import *
 
 
 class Button(ABC):
+    # register all subclasses to be able to parse labels
     registry: ClassVar[list[type[Button]]] = []
 
     def __init_subclass__(cls, **kwargs):
@@ -22,7 +23,7 @@ class Button(ABC):
         """Return an instance if `label` belongs to this button type, else None."""
 
     @abstractmethod
-    def press(self, screen: int): ...
+    def press(self, screen: int) -> int: ...
 
 
 @dataclass(frozen=True)
@@ -115,16 +116,15 @@ class Microwave:
             return screen
         return new_screen
 
+    def successors(self, screen: int) -> set[int]:
+        return {self.press(button, screen) for button in self.buttons}
+
     def reachable(self, max_presses: int | None = None) -> set[int]:
         seen = {0}
         frontier = {0}
         presses = 0
         while frontier and (max_presses is None or presses < max_presses):
-            frontier = {
-                self.press(button, screen)
-                for screen in frontier
-                for button in self.buttons
-            } - seen
+            frontier = aoc.math.union(map(self.successors, frontier)) - seen
             seen |= frontier
             presses += 1
         return seen

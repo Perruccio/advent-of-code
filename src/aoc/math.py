@@ -1,6 +1,6 @@
 from math import sqrt, log10
 from collections.abc import Iterable
-
+from itertools import chain
 
 def mean(data):
     return sum(data) / len(data)
@@ -79,3 +79,6 @@ def argmax(iterable, start=0, end=None):
 
 def transpose(m):
     return list(zip(*m))
+
+def union(iterables):
+    return set(chain.from_iterable(iterables))
