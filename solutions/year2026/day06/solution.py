@@ -32,7 +32,7 @@ def part1(graph):
 def part2(graph):
     # approach:
     # 1. fix a grid orientation and rotation by choosing a corner as top-left and one of its neighbours
-    #    as the right neighbour (4 * 2 possible grid);
+    #    as the right neighbour (4 * 2 possible grids);
     # 2. fill the grid with the values according to the graph;
     # 3. compute the necessary offset and check that nodes with ID 1,2,3 are where they belong.
     side = int(math.sqrt(len(graph)))
